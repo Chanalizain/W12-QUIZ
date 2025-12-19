@@ -47,6 +47,8 @@ class _NewItemState extends State<NewItem> {
 
   void onAdd() {
     // Will be implemented later - Create and return the new grocery
+    final newItem = Grocery(id: DateTime.now().toString(), name: _nameController.text, quantity: int.parse(_quantityController.text) , category: _selectedCategory);
+    Navigator.pop(context, newItem);
   }
 
   @override
@@ -76,7 +78,20 @@ class _NewItemState extends State<NewItem> {
                 Expanded(
                   child: DropdownButtonFormField<GroceryCategory>(
                     initialValue: _selectedCategory,
-                    items: [  ],
+                    items: [ 
+                      for (final category in GroceryCategory.values)
+
+                        DropdownMenuItem(
+                          value: category,
+                          child: Row(
+                            children: [
+                              Container(color: category.color, width: 15, height: 15,),
+                              SizedBox(width: 15,),
+                              Text(category.name), 
+                            ],
+                          ),
+                        ),
+                     ],
                     onChanged: (value) {
                       if (value != null) {
                         setState(() {
